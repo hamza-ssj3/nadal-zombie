@@ -1,0 +1,636 @@
+/* =========================================
+1. FONTS, PALETA, NEU, FANAL I MINIJOC DE CLICS
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Alegreya:wght@400;500;700&family=Special+Elite&display=swap');
+
+:root {
+  --night: #0d0b16;
+  --night-2: #171326;
+  --night-3: #251b3d;
+  --bone: #ece6d3;
+  --ink: #1b1420;
+  --slime: #9bd64a;
+  --slime-dim: #7fae48;
+  --blood: #c8283a;
+  --blood-dk: #7a1b27;
+  --pine: #1d4a33;
+  --pumpkin: #f08a24;
+  --muted: #a79fb8;
+
+  --display: 'Creepster', 'Impact', fantasy;
+  --body: 'Alegreya', Georgia, serif;
+  --type: 'Special Elite', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--night);
+  color: var(--bone);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.55;
+  position: relative;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(2px 2px at 40px 60px, var(--bone), transparent),
+    radial-gradient(3px 3px at 120px 180px, var(--bone), transparent),
+    radial-gradient(2px 2px at 200px 90px, var(--slime), transparent),
+    radial-gradient(3px 3px at 260px 40px, var(--bone), transparent),
+    radial-gradient(2px 2px at 310px 240px, var(--bone), transparent),
+    radial-gradient(1.5px 1.5px at 360px 130px, var(--bone), transparent),
+    radial-gradient(2.5px 2.5px at 80px 300px, var(--bone), transparent);
+  background-size: 380px 380px;
+  animation: neuCaient 8s linear infinite;
+}
+
+@keyframes neuCaient {
+  0%   { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 0 380px, 30px 380px, -25px 380px, 15px 380px, -35px 380px, 20px 380px, -15px 380px; }
+}
+
+/* FANAL QUE IL·LUMINA TOTA LA PÀGINA */
+/* FANAL QUE IL·LUMINA TOTA LA PÀGINA */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 92% 45px, #eaffd0 0%, #9bd64a 10px, transparent 35px),
+    radial-gradient(ellipse at 92% 45px, rgba(155, 214, 74, 0.25) 0%, rgba(155, 214, 74, 0.08) 45%, transparent 80%),
+    linear-gradient(#1f1a2e, #1f1a2e) calc(92% - 15px) 28px / 30px 12px no-repeat,
+    linear-gradient(#161224, #161224) calc(92% - 3px) 38px / 6px 100vh no-repeat;
+  animation: fanalEspatllat 15s infinite;
+}
+
+/* FOSC TOTAL + FLAIX CARA 1 + MINIJOC + CARA 2 AMB MOVIMENT */
+body::after {
+  content: "⚡ CLICA RÀPID PER ENCENDRE LA LLUM! ⚡";
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  opacity: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: transparent;
+  text-shadow: 0 0 20px var(--blood), 4px 4px 0 #000;
+  cursor: pointer;
+  user-select: none;
+  background: rgba(3, 2, 8, 0.94) url("img/cara-fosc.png") center / 0px no-repeat;
+  animation: apareixCaraFosc 15s infinite;
+}
+
+/* INTERACCIÓ DEL JUGADOR: Mentre fas clic o mantens premut, encens la llanterna verda */
+body:active::after {
+  content: "🔦 LLUM ACTIVA! AGUANTA!";
+  color: var(--slime) !important;
+  background-color: rgba(15, 25, 12, 0.75);
+  background-size: 0px !important;
+  box-shadow: inset 0 0 150px rgba(155, 214, 74, 0.5);
+  transform: scale(0.97) !important;
+}
+
+/* 1. FANAL: Normal -> Apagada ràpida (segon 3) -> Normal -> Parpelleig -> Apagada final */
+@keyframes fanalEspatllat {
+  0%, 20%, 24%, 58%, 96%, 100% { opacity: 1; }
+  21.5%, 23%                   { opacity: 0.05; } /* Apagada sobtada pel primer ensurt */
+  60%, 64%, 68%, 72%           { opacity: 0.15; } /* Parpelleig nerviós abans del minijoc */
+  62%, 66%, 70%                { opacity: 0.9; }
+  75%, 94%                     { opacity: 0.03; } /* Apagada final */
+}
+
+/* 2. FOSCOR I DUES CARES: Flaix ràpid Cara 1 -> Minijoc -> Cara 2 movent-se */
+@keyframes apareixCaraFosc {
+  0%, 20.5%, 24%, 73%, 96%, 100% {
+    opacity: 0;
+    background-size: 0px;
+    color: transparent;
+    pointer-events: none;
+    transform: scale(1) rotate(0deg);
+  }
+  /* FLAIX RÀPID (Segon 3.2): Surt la PRIMERA CARA i marxa */
+  21.5%, 23% {
+    opacity: 0.95;
+    background-image: url("img/cara-fosc.png");
+    background-size: min(550px, 85vw);
+    transform: scale(1.05);
+  }
+  /* MINIJOC (75% - 86%): Pantalla negra amb l'avís "CLICA RÀPID!" */
+  75%, 86% {
+    opacity: 1;
+    background-size: 0px;
+    color: var(--pumpkin);
+    pointer-events: auto;
+  }
+  /* ENSurt FINAL AMB MOVIMENT (87% - 94%): Surt la SEGONA CARA acostant-se i tremolant */
+  87% {
+    opacity: 1;
+    background-image: url("img/cara-fosc-2.png");
+    background-size: min(460px, 75vw);
+    color: transparent;
+    pointer-events: none;
+    transform: scale(0.95) rotate(-3deg);
+  }
+  89% { transform: scale(1.08) rotate(3deg); }
+  91% { transform: scale(1.16) rotate(-2.5deg); }
+  93%, 94% {
+    opacity: 1;
+    background-image: url("img/cara-fosc-2.png");
+    background-size: min(580px, 90vw);
+    transform: scale(1.25) rotate(2deg);
+  }
+}
+
+/* Assegurem que el contingut es pugui clicar normalment */
+.site-header, .layout, .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Enllaç d'accessibilitat */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--slime);
+  color: var(--ink);
+  font-family: var(--type);
+  padding: 10px 16px;
+  font-weight: bold;
+  z-index: 1000;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* =========================================
+2. CAPÇALERA I TÍTOL PARPELLEJANT + DESFENT-SE
+   ========================================= */
+.site-header {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  border-bottom: 2px solid var(--night-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Títol "Nadal" també parpelleja i té transició per desfer-se */
+.brand h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: var(--bone);
+  cursor: pointer;
+  transform-origin: top center;
+  transition: all 0.6s ease;
+  animation: parpelleigNadal 5s infinite;
+}
+
+/* Paraula "Zombie" amb parpelleig propi */
+.brand .mark {
+  display: inline-block;
+  color: var(--slime);
+  text-shadow: 0 0 25px rgba(155, 214, 74, 0.5);
+  transition: transform 0.6s ease, color 0.6s ease;
+  animation: parpelleigZombie 3.5s infinite;
+}
+
+/* Efecte de desfer-se quan passes el ratolí pel títol */
+.brand h1:hover {
+  color: var(--blood);
+  transform: scaleY(1.25) skewX(-4deg) translateY(8px);
+  filter: blur(1.2px);
+  text-shadow: 0 12px 10px var(--blood-dk), 0 22px 15px rgba(200, 40, 58, 0.7);
+}
+
+.brand h1:hover .mark {
+  color: var(--slime);
+  transform: scaleY(1.15) translateY(6px);
+  text-shadow: 0 15px 12px var(--pine), 0 25px 18px rgba(155, 214, 74, 0.8);
+}
+
+@keyframes parpelleigNadal {
+  0%, 30%, 33%, 72%, 75%, 100% { opacity: 1; }
+  31%, 73% { opacity: 0.35; }
+}
+
+@keyframes parpelleigZombie {
+  0%, 45%, 49%, 53%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 25px rgba(155, 214, 74, 0.6);
+  }
+  47%, 51% {
+    opacity: 0.2;
+    text-shadow: none;
+  }
+}
+
+.tagline {
+  font-family: var(--type);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--pumpkin);
+  margin-top: 0.5rem;
+}
+
+/* Menú de navegació estil màquina d'escriure */
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+}
+
+.main-nav a {
+  font-family: var(--type);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border: 1px dashed transparent;
+  transition: all 0.25s ease;
+}
+
+.main-nav a:hover {
+  color: var(--bone);
+  background-color: var(--night-2);
+  border-color: var(--slime);
+  box-shadow: 3px 3px 0 var(--blood-dk);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+3. ESTRUCTURA PRINCIPAL (GRID)
+   ========================================= */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 2.5rem;
+  max-width: 1120px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+4. SECCIONS (TARGETES) I BARRA LATERAL
+   ========================================= */
+.content section {
+  background-color: var(--night-2);
+  border: 2px solid var(--night-3);
+  border-left: 6px solid var(--slime);
+  padding: 2rem;
+  margin-bottom: 2.2rem;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efecte al passar el ratolí: vora verda i ombra retro vermella */
+.content section:hover {
+  border-color: var(--slime);
+  box-shadow: 8px 8px 0 var(--blood-dk);
+}
+
+/* Títols de cada secció amb la font de terror */
+.content h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2.4rem;
+  letter-spacing: 0.03em;
+  color: var(--slime);
+  margin-bottom: 1rem;
+  border-bottom: 2px dashed var(--night-3);
+  padding-bottom: 0.4rem;
+}
+
+.content h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.7rem;
+  color: var(--pumpkin);
+  margin: 1.5rem 0 0.8rem;
+}
+
+.content p {
+  margin-bottom: 1rem;
+}
+
+/* Ressaltats dins del text (negretes, hores i paraules marcades) */
+strong {
+  color: var(--pumpkin);
+}
+
+time, mark {
+  font-family: var(--type);
+  padding: 2px 6px;
+}
+
+time {
+  background-color: var(--blood-dk);
+  color: var(--bone);
+  font-size: 0.9em;
+}
+
+mark {
+  background-color: var(--slime);
+  color: var(--ink);
+}
+
+/* --- BARRA LATERAL (ESTIL PAPER ANTIC INCLINAT) --- */
+.sidebar {
+  background-color: var(--bone);
+  color: var(--ink);
+  font-family: var(--type);
+  padding: 1.8rem 1.5rem;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--pine);
+  transform: rotate(0.8deg);
+  position: sticky;
+  top: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sidebar:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: 10px 10px 0 var(--blood);
+}
+
+.sidebar h2, .sidebar h3 {
+  font-family: var(--display);
+  font-weight: 400;
+}
+
+.sidebar h2 {
+  font-size: 2rem;
+  color: var(--blood-dk);
+  border-bottom: 2px dashed var(--ink);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.sidebar h3 {
+  font-size: 1.5rem;
+  color: var(--pine);
+  margin: 1.2rem 0 0.5rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sidebar li {
+  border-bottom: 1px dotted rgba(27, 20, 32, 0.3);
+  padding-bottom: 0.3rem;
+}
+
+.sidebar strong {
+  color: var(--blood-dk);
+}
+
+/* =========================================
+5. LLISTES, TAULES, MAPA I ELEMENTS DE JOC
+   ========================================= */
+.content ul, .content ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.content li::marker {
+  color: var(--slime);
+  font-weight: bold;
+}
+
+code {
+  font-family: var(--type);
+  background-color: var(--night);
+  color: var(--slime);
+  border: 1px solid var(--slime-dim);
+  padding: 2px 6px;
+  font-size: 0.9em;
+}
+
+/* --- TAULES (Personatges i Taula de Risc) --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background-color: var(--night);
+  border: 2px solid var(--night-3);
+}
+
+caption {
+  font-family: var(--type);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+  text-align: left;
+}
+
+th, td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--night-3);
+}
+
+thead th, tbody th {
+  font-family: var(--type);
+}
+
+thead th {
+  background-color: var(--blood-dk);
+  color: var(--bone);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+tbody th {
+  color: var(--pumpkin);
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(155, 214, 74, 0.12);
+}
+
+/* --- MAPA DE VILA ROURE --- */
+figure {
+  background-color: var(--night);
+  border: 2px dashed var(--muted);
+  padding: 1rem;
+  text-align: center;
+}
+
+figure img.mapa {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.8rem;
+  border: 2px solid var(--night-3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+figure img.mapa:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(155, 214, 74, 0.4);
+}
+
+figcaption {
+  font-family: var(--type);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* --- CITA / PISTA (Estil nota antiga sota l'arbre) --- */
+blockquote {
+  background-color: var(--bone);
+  color: var(--ink);
+  font-family: var(--type);
+  padding: 1.5rem 2rem;
+  border-left: 8px solid var(--blood);
+  box-shadow: 8px 8px 0 var(--pine);
+  transform: rotate(-0.7deg);
+  margin: 1rem 0;
+}
+
+blockquote p {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+blockquote strong {
+  color: var(--blood-dk);
+}
+
+blockquote cite {
+  font-size: 0.9rem;
+  color: var(--pine);
+  font-style: normal;
+}
+
+/* --- PREGUNTES FREQÜENTS (DETAILS / SUMMARY) --- */
+details {
+  background-color: var(--night);
+  border: 2px solid var(--night-3);
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  transition: border-color 0.3s ease;
+}
+
+details:hover {
+  border-color: var(--pumpkin);
+}
+
+summary {
+  font-family: var(--type);
+  color: var(--pumpkin);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+details p {
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+  color: var(--bone);
+}
+
+/* --- CRÈDITS I PEU DE PÀGINA --- */
+address {
+  font-family: var(--type);
+  font-style: normal;
+  color: var(--slime);
+  margin-top: 0.5rem;
+}
+
+.site-footer {
+  max-width: 1120px;
+  margin: 3rem auto 0;
+  padding: 2rem 1.5rem 3rem;
+  border-top: 2px solid var(--night-3);
+  font-family: var(--type);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* =========================================
+6. TRAMPA DEL PALLASSO (JUMPSCARE CSS)
+   ========================================= */
+
+/* Destaquem subtilment la casella "Trampa de joguines" (Fila 2, Columna 5 de la taula de risc) */
+#taula-risc tbody tr:nth-child(2) td:last-child {
+  color: var(--blood);
+  font-weight: bold;
+  cursor: help;
+  text-decoration: underline wavy var(--blood);
+}
+
+/* Quan passes el ratolí per sobre d'aquesta casella, apareix el pallasso a pantalla completa */
+#taula-risc tbody tr:nth-child(2) td:last-child:hover::after {
+  content: "HAAAAAAA!!";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000 url("img/pallasso.png") center / cover;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 5vh;
+  font-family: var(--display);
+  font-size: clamp(4rem, 12vw, 9rem);
+  color: var(--blood);
+  text-shadow: 0 0 25px #000, 4px 4px 0 #fff;
+  animation: critPallasso 0.12s infinite alternate;
+  pointer-events: none;
+}
+
+/* Animació de tremolor i flaix de terror */
+@keyframes critPallasso {
+  0% {
+    transform: scale(1.05) rotate(-1.5deg);
+    filter: contrast(130%) brightness(110%);
+    box-shadow: inset 0 0 80px var(--blood);
+  }
+  100% {
+    transform: scale(1.12) rotate(1.5deg);
+    filter: contrast(160%) brightness(85%);
+    box-shadow: inset 0 0 120px #fff;
+  }
+}
